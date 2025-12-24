@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Attendance | InfoKHS UMM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5',
+                        softBlue: '#DFF6F8',
+                        success: '#A7F3D0',
+                        successDark: '#22C55E',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 font-poppins">
+
+    <!-- ===== PAGE WRAPPER ===== -->
+    <div class="min-h-screen flex justify-center px-4 pt-10">
+
+        <div class="w-full max-w-md">
+
+            <!-- Header -->
+            <div class="flex items-center gap-3 mb-6">
+                <button onclick="history.back()" class="text-xl">←</button>
+                <h1 class="text-xl font-semibold">Attendance</h1>
+            </div>
+
+            <!-- Attendance Card -->
+            <div class="bg-softBlue rounded-2xl p-6 mb-8">
+
+                <div class="flex items-start gap-3 mb-4">
+                    <div class="w-3 h-3 rounded-full bg-cyan-400 mt-2"></div>
+                    <div>
+                        <h2 class="font-semibold">Problem Solving</h2>
+                        <p class="text-sm text-gray-600">
+                            Cryptography & Network Security
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center text-xs text-gray-500 mb-6">
+                    <span>🕘 09/09/2023</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button id="submitBtn" class="w-full bg-white py-2 rounded-full font-medium transition">
+                    Submit
+                </button>
+            </div>
+
+            <!-- Success Alert -->
+            <div id="successAlert" class="hidden bg-success rounded-2xl p-4 text-center font-medium shadow">
+                Successful Attendance ✅
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== JS ===== -->
+    <script>
+        const submitBtn = document.getElementById("submitBtn");
+        const successAlert = document.getElementById("successAlert");
+
+        const attendanceKey = "attendance_crypto_network";
+
+        if (localStorage.getItem(attendanceKey)) {
+            setSuccessState();
+        }
+
+        submitBtn.addEventListener("click", () => {
+            localStorage.setItem(attendanceKey, "true");
+            setSuccessState();
+        });
+
+        function setSuccessState() {
+            submitBtn.textContent = "Submitted";
+            submitBtn.classList.remove("bg-white");
+            submitBtn.classList.add("bg-successDark", "text-white");
+            submitBtn.disabled = true;
+            submitBtn.style.cursor = "not-allowed";
+
+            successAlert.classList.remove("hidden");
+        }
+    </script>
+
+</body>
+
+</html>

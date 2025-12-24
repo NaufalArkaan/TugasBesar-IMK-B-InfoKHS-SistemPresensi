@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>My Profile | InfoKHS UMM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5',
+                        softPurple: '#C7B9FF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 font-poppins">
+
+    <!-- ===== HEADER ===== -->
+    <header class="bg-white px-8 py-4 flex items-center justify-between shadow-sm">
+        <h1 class="text-xl font-semibold">My Profile</h1>
+        <a href="index.html" class="text-xl">←</a>
+    </header>
+
+    <!-- ===== CONTENT ===== -->
+    <main class="max-w-4xl mx-auto px-6 py-8">
+
+        <!-- Profile Header -->
+        <div class="bg-white rounded-2xl p-6 flex items-center gap-6 mb-8 shadow">
+            <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+                class="w-24 h-24 rounded-full border-4 border-primary">
+            <div>
+                <h2 class="text-2xl font-semibold">Naufal</h2>
+                <p class="text-gray-500">202410370110020</p>
+            </div>
+        </div>
+
+        <!-- Academic Info -->
+        <div class="bg-gradient-to-r from-cyan-300 to-purple-300 rounded-2xl p-6 text-white mb-8 shadow">
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+                <p><strong>Department:</strong> Engineering</p>
+                <p><strong>Semester:</strong> 3</p>
+                <p><strong>Current CGPA:</strong> 4.0</p>
+                <p><strong>Academic Year:</strong> 2024 – 2027</p>
+            </div>
+        </div>
+
+        <!-- About -->
+        <section class="bg-white rounded-2xl p-6 mb-6 shadow">
+            <div class="flex justify-between mb-4">
+                <h3 class="font-semibold">About</h3>
+                <button class="text-primary text-sm">Edit</button>
+            </div>
+            <p><strong>Date of Birth:</strong> 1st Jan 2002</p>
+            <p><strong>Gender:</strong> MALE</p>
+        </section>
+
+        <!-- Contact -->
+        <section class="bg-white rounded-2xl p-6 mb-6 shadow">
+            <div class="flex justify-between mb-4">
+                <h3 class="font-semibold">Contact Details</h3>
+                <button class="text-primary text-sm">Edit</button>
+            </div>
+            <p><strong>Contact No:</strong> 123456790</p>
+            <p><strong>Email:</strong> abc123@gmail.com</p>
+            <p><strong>Address:</strong> Tlogomas, Malang</p>
+        </section>
+
+        <!-- Course -->
+        <section class="bg-white rounded-2xl p-6 shadow">
+            <h3 class="font-semibold mb-4">Current / Ongoing Courses</h3>
+            <div class="flex items-center gap-4 bg-gray-100 rounded-xl p-4">
+                🎓
+                <div>
+                    <p class="font-medium">B.Tech IT</p>
+                    <p class="text-sm text-gray-500">
+                        Information Technology – Department of Engineering
+                    </p>
+                    <p class="text-xs text-gray-400 mt-1">
+                        Sep 2024 – June 2027
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS ===== -->
+        <section class="bg-white rounded-2xl p-6 mt-6 shadow">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-semibold">Projects</h3>
+                <button class="text-primary text-sm flex items-center gap-1">
+                    ➕ Add new
+                </button>
+            </div>
+            <p class="text-sm text-gray-400">
+                You have not added any yet!
+            </p>
+        </section>
+
+        <!-- ===== CERTIFICATIONS ===== -->
+        <section class="bg-white rounded-2xl p-6 mt-4 shadow">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-semibold">Certifications</h3>
+                <button class="text-primary text-sm flex items-center gap-1">
+                    ➕ Add new
+                </button>
+            </div>
+            <p class="text-sm text-gray-400">
+                You have not added any yet!
+            </p>
+        </section>
+
+        <!-- ===== PATENTS ===== -->
+        <section class="bg-white rounded-2xl p-6 mt-4 shadow">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-semibold">Patents</h3>
+                <button class="text-primary text-sm flex items-center gap-1">
+                    ➕ Add new
+                </button>
+            </div>
+            <p class="text-sm text-gray-400">
+                You have not added any yet!
+            </p>
+        </section>
+
+        <!-- ===== EXTRA CURRICULAR ===== -->
+        <section class="bg-white rounded-2xl p-6 mt-4 shadow mb-10">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-semibold">Extra Curricular Activities</h3>
+                <button class="text-primary text-sm flex items-center gap-1">
+                    ➕ Add new
+                </button>
+            </div>
+            <p class="text-sm text-gray-400">
+                You have not added any yet!
+            </p>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

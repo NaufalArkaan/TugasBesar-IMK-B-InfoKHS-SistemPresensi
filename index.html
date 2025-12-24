@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>InfoKHS UMM - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Font (optional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4F46E5',
+                        softPurple: '#C7B9FF',
+                        softBlue: '#DFF6F8',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100 font-poppins">
+
+    <!-- ===== APP WRAPPER ===== -->
+    <div class="flex min-h-screen">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="hidden md:flex w-64 bg-gradient-to-b from-indigo-600 to-purple-600 text-white p-6">
+            <div class="w-full">
+                <h1 class="text-2xl font-bold mb-10">InfoKHS UMM</h1>
+
+                <nav class="space-y-4">
+                    <a href="index.html" class="block px-4 py-3 rounded-xl bg-white/20">🏠 Dashboard</a>
+                    <a href="schedule.html" class="block px-4 py-3 rounded-xl hover:bg-white/20">📅 Schedule</a>
+                    <a href="menu.html" class="block px-4 py-3 rounded-xl hover:bg-white/20">🔍 Search</a>
+                    <a href="profile.html" class="block px-4 py-3 rounded-xl hover:bg-white/20">👤 Profile</a>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="flex-1 p-6 lg:p-10">
+
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <a href="profile.html" class="flex items-center gap-4 hover:opacity-90 transition">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png" alt="Profile"
+                        class="w-14 h-14 rounded-full border-2 border-primary">
+                    <div>
+                        <h2 class="text-2xl font-semibold">Hi, Naufal 👋</h2>
+                        <p class="text-gray-500">Welcome back to InfoKHS UMM</p>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-4">
+                    <a href="menu.html"
+                        class="bg-primary text-white px-5 py-2 rounded-full hover:opacity-90 transition">
+                        Menu
+                    </a>
+                    <button onclick="logout()"
+                        class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-full text-sm">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- ===== CURRENT CLASS ===== -->
+            <section class="mb-10">
+                <h3 class="font-semibold mb-3">Current Class</h3>
+
+                <a href="attendance.html"
+                    class="block bg-softPurple rounded-2xl p-6 hover:opacity-90 transition cursor-pointer">
+                    <h4 class="font-semibold text-lg">
+                        Cryptography & Network System
+                    </h4>
+                    <p class="text-sm mt-2">
+                        10:20 - 12:00 PM
+                    </p>
+                </a>
+            </section>
+
+            <!-- ===== TODAY CLASS ===== -->
+            <section>
+                <div class="flex justify-between mb-4">
+                    <h3 class="font-semibold">Today Class</h3>
+                    <a href="#" class="text-primary text-sm">See All</a>
+                </div>
+
+                <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+                    <!-- Card -->
+                    <div onclick="showAlert('over')"
+                        class="bg-softBlue rounded-2xl p-5 cursor-pointer hover:opacity-90 transition">
+                        <h4 class="font-semibold">Cloud Computing</h4>
+                        <p class="text-sm mt-1">08:00 - 08:50 AM</p>
+                        <p class="text-xs text-gray-500 mt-2">09/09/2023</p>
+                    </div>
+
+
+                    <a href="attendance.html" class="bg-softPurple rounded-2xl p-5 block hover:opacity-90 transition">
+                        <h4 class="font-semibold">Cryptography & Network</h4>
+                        <p class="text-sm mt-1">10:20 - 12:00 PM</p>
+                        <p class="text-xs text-gray-500 mt-2">09/09/2023</p>
+                    </a>
+
+
+                    <div onclick="showAlert('notStarted')"
+                        class="bg-softBlue rounded-2xl p-5 cursor-pointer hover:opacity-90 transition">
+                        <h4 class="font-semibold">Software Engineer</h4>
+                        <p class="text-sm mt-1">14:10 - 16:20 PM</p>
+                        <p class="text-xs text-gray-500 mt-2">09/09/2023</p>
+                    </div>
+
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===== ALERT MODAL ===== -->
+        <div id="alertModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+            <div class="bg-[#355E93] text-white rounded-2xl px-8 py-6 text-center w-[300px] shadow-lg">
+                <h2 id="alertText" class="text-xl font-semibold mb-5">
+                    Alert Text
+                </h2>
+
+                <button onclick="closeAlert()"
+                    class="bg-white text-black px-6 py-2 rounded-full font-medium flex items-center gap-2 mx-auto">
+                    ⬅ Back
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== JS (optional interactivity) ===== -->
+    <script>
+        if (!localStorage.getItem("isLogin")) {
+            window.location.href = "login.html";
+        }
+
+        const modal = document.getElementById("alertModal");
+        const alertText = document.getElementById("alertText");
+
+        function showAlert(type) {
+            if (type === "over") {
+                alertText.innerHTML = "Class is Over ⚠️";
+            }
+
+            if (type === "notStarted") {
+                alertText.innerHTML = "Class hasn't started yet ⚠️";
+            }
+
+            modal.classList.remove("hidden");
+        }
+
+        function closeAlert() {
+            modal.classList.add("hidden");
+        }
+
+        function logout() {
+            localStorage.removeItem("isLogin");
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+
+</html>

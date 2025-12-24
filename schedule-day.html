@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Course Schedule</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <div class="max-w-md mx-auto pt-8 px-4">
+
+        <!-- Header -->
+        <div class="flex items-center gap-3 mb-6">
+            <a href="schedule.html" class="text-xl">←</a>
+            <h1 id="title" class="text-xl font-semibold">Schedule</h1>
+        </div>
+
+        <!-- Course List -->
+        <div id="courseList" class="space-y-4"></div>
+
+    </div>
+
+    <script>
+        const schedules = {
+            monday: {
+                color: "bg-blue-200",
+                courses: [
+                    ["Cloud Computing", "8:00 - 8:50 AM | R.603 GKB 4", "Class C"],
+                    ["Cryptography & Network System", "10:20 - 12:00 PM | R.612 GKB 3", "Class D"],
+                    ["Software Engineer", "2:10 - 4:20 PM | R.208 GKB 1", "Class D"]
+                ]
+            },
+            tuesday: {
+                color: "bg-blue-400",
+                courses: [
+                    ["Machine Learning", "8:00 - 8:50 AM | R.601 GKB 4", "Class D"],
+                    ["Deep Learning", "10:20 - 12:00 PM | R.401 GKB 3", "Class D"]
+                ]
+            },
+            wednesday: {
+                color: "bg-gray-400",
+                courses: [
+                    ["Network Security", "7:00 - 7:50 AM | R.602 GKB 4", "Class D"],
+                    ["Basic Programming", "12:20 - 2:00 PM | R.401 GKB 3", "Class D"],
+                    ["Web Programming", "3:00 - 4:00 PM | R.606 GKB 4", "Class D"]
+                ]
+            },
+            thursday: {
+                color: "bg-purple-400",
+                courses: [
+                    ["Data Communication", "8:00 - 8:50 AM | R.601 GKB 4", "Class D"],
+                    ["Game Design", "10:20 - 12:00 PM | R.401 GKB 3", "Class C"]
+                ]
+            },
+            friday: {
+                color: "bg-teal-400",
+                courses: [
+                    ["Database", "9:00 - 10:50 AM | R.605 GKB 4", "Class D"],
+                    ["Basic Game", "12:20 - 2:00 PM | R.403 GKB 3", "Class D"]
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const day = params.get("day");
+
+        const title = document.getElementById("title");
+        const list = document.getElementById("courseList");
+
+        if (schedules[day]) {
+            title.textContent = `${day.charAt(0).toUpperCase() + day.slice(1)} Course Schedule`;
+
+            schedules[day].courses.forEach(c => {
+                list.innerHTML += `
+      <div class="${schedules[day].color} rounded-2xl p-5 flex justify-between items-center">
+        <div>
+          <p class="font-semibold">${c[0]}</p>
+          <p class="text-sm text-blue-800">${c[1]}</p>
+        </div>
+        <span class="text-sm font-medium">${c[2]}</span>
+      </div>
+    `;
+            });
+        }
+    </script>
+
+</body>
+
+</html>
