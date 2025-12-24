@@ -35,21 +35,6 @@ Aplikasi ini dikembangkan untuk kebutuhan **Project Mata Kuliah Interaksi Manusi
 
 ---
 
-## 📂 Struktur Folder
-project-root/
-├─ index.html # Dashboard (protected)
-├─ login.html # Login page
-├─ menu.html # Main Menu (Menu / Search / Tools – SPA style)
-├─ profile.html # Profile & identity page
-├─ schedule.html # Day and Course (Monday–Friday)
-├─ schedule-day.html # Jadwal per hari (dinamis via query param)
-├─ attendance.html # Halaman presensi kelas
-├─ README.md # Dokumentasi proyek
-└─ images/ # (opsional) icon / image
-
-
----
-
 
 > ⚠️ Autentikasi ini **bersifat simulasi**, bukan sistem keamanan real.
 
